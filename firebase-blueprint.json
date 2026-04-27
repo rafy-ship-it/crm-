@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System users and their roles",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "moderator", "unit_admin", "design_lead", "designer"] },
+        "unit": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Creative branding task request",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["Post", "Banner", "Ad", "Motion", "Carousel"] },
+        "brief": { "type": "string" },
+        "size": { "type": "string" },
+        "deadline": { "type": "string", "format": "date-time" },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected", "Assigned", "In Progress", "Revision Needed", "Completed"] },
+        "unitId": { "type": "string" },
+        "submittedBy": { "type": "string" },
+        "reviewerId": { "type": "string" },
+        "designLeadId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "type", "brief", "deadline", "priority", "status", "submittedBy"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Task assignment to a designer",
+      "type": "object",
+      "properties": {
+        "taskId": { "type": "string" },
+        "designerId": { "type": "string" },
+        "assignedBy": { "type": "string" },
+        "status": { "type": "string", "enum": ["Assigned", "In Progress", "Correction Needed", "Pending Review", "Done"] },
+        "feedback": { "type": "string" },
+        "resultUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["taskId", "designerId", "status"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notifications",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "message", "read"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Collection of system users"
+    },
+    "tasks": {
+      "schema": "Task",
+      "description": "Collection of creative tasks"
+    },
+    "assignments": {
+      "schema": "Assignment",
+      "description": "Collection of task assignments"
+    },
+    "notifications": {
+      "schema": "Notification",
+      "description": "User notifications"
+    }
+  }
+}
